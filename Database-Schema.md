@@ -1,4 +1,4 @@
-![Astro Schema 24 04 07](https://github.com/ummjhall/Astro/assets/131756569/8bcedfb5-e720-4d2f-928e-a1c1f8861d1b
+![Astro Schema 24 04 07](https://github.com/ummjhall/Astro/assets/131756569/8bcedfb5-e720-4d2f-928e-a1c1f8861d1b)
 
 Table users {  
   id int [pk]  
