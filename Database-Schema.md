@@ -1,4 +1,4 @@
-<img width='600' src='https://github.com/ummjhall/Astro/assets/131756569/8bcedfb5-e720-4d2f-928e-a1c1f8861d1b' />
+<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/cceaa394-bef3-4163-b40a-1b4d35e95595' />
 
 Table users {  
   id int [pk]  
@@ -7,9 +7,58 @@ Table users {
   username varchar [not null, unique]  
   email varchar [not null, unique]  
   password varchar [not null]  
-  rating int  
-  num_ratings int [not null]  
-  items_sold int [not null]  
+}  
+
+Table carts {  
+  id int [pk]  
+  user_id int [not null, unique]  
+}  
+
+Table wishlists {  
+  id int [pk]  
+  user_id int [not null]  
+  name varchar [not null]  
+}  
+
+Table products {  
+  id int [pk]  
+  upc int  
+  name varchar [not null]  
+  category varchar [not null]  
+  subcategory varchar  
+  price int [not null]  
+  description varchar [not null]  
+  quantity int [not null]  
+  condition varchar [not null]  
+  details text  
+}  
+
+Table product_images {  
+  id int [pk]  
+  product_id int [not null]  
+  url varchar [not null]  
+  thumbnail boolean [not null]  
+}  
+
+Table product_reviews {  
+  id int [pk]  
+  user_id int [not null]  
+  product_upc int [not null]  
+  rating int [not null]  
+  review_text text [not null]  
+}  
+
+Table carts_items {  
+  id int [pk]  
+  cart_id int [not null]  
+  product_id int [not null]  
+  quantity int [not null]  
+}  
+
+Table wishlists_items {  
+  id int [pk]  
+  wishlist_id int [not null]  
+  product_id int [not null]  
 }  
 
 Table seller_feedback {  
@@ -21,49 +70,34 @@ Table seller_feedback {
   feedback_text text [not null]  
 }  
 
-Table carts {  
+Table order_histories {  
   id int [pk]  
-  user_id int [not null]  
-  product_id int [not null]  
+  user_id int [not null, unique]  
+  order_date date [not null]  
 }  
 
-Table wishlists {  
+Table order_histories_products {  
   id int [pk]  
-  user_id int [not null]  
+  order_history_id int [not null]  
   product_id int [not null]  
-}  
-
-Table products {  
-  id int [pk]  
-  product_name varchar [not null]  
-  price int [not null]  
-  description text [not null]  
   quantity int [not null]  
-  condition varchar [not null]  
-  details text  
 }  
 
-Table product_images {  
-  id int [pk]  
-  product_id int [not null]  
-  url varchar [not null]  
-  main boolean [not null]  
-}  
-
-Table product_reviews {  
-  id int [pk]  
-  user_id int [not null]  
-  product_id int [not null]  
-  rating int [not null]  
-  review_text text [not null]  
-}  
-
+Ref: "users"."id" - "carts"."user_id"  
+Ref: "users"."id" - "wishlists"."user_id"  
+Ref: "users"."id" - "order_histories"."user_id"  
 Ref: "users"."id" < "seller_feedback"."seller_id"  
 Ref: "users"."id" < "seller_feedback"."buyer_id"  
-Ref: "carts"."user_id" < "users"."id"  
-Ref: "carts"."product_id" < "products"."id"  
-Ref: "wishlists"."user_id" < "users"."id"  
-Ref: "wishlists"."product_id" < "products"."id"  
-Ref: "products"."id" < "product_images"."product_id"  
-Ref: "products"."id" < "product_reviews"."product_id"  
 Ref: "users"."id" < "product_reviews"."user_id"  
+
+Ref: "products"."id" < "product_images"."product_id"  
+Ref: "products"."upc" < "product_reviews"."product_upc"  
+
+Ref: "carts"."id" < "carts_items"."cart_id"  
+Ref: "products"."id" < "carts_items"."product_id"  
+
+Ref: "wishlists"."id" < "wishlists_items"."wishlist_id"  
+Ref: "products"."id" < "wishlists_items"."product_id"  
+
+Ref: "order_histories"."id" < "order_histories_products"."order_history_id"  
+Ref: "products"."id" < "order_histories_products"."product_id"  
