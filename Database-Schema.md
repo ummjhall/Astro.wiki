@@ -1,4 +1,4 @@
-<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/2048ed60-837b-406a-af47-11780956b338' />
+<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/69a3a2f8-1668-4cae-8f2e-c6bbc2096df1' />
 
 Table users {  
   id int [pk]  
@@ -22,6 +22,7 @@ Table wishlists {
 
 Table products {  
   id int [pk]  
+  seller_id int [not null]  
   upc int  
   name varchar [not null]  
   category varchar [not null]  
