@@ -6,7 +6,7 @@
 * Product Reviews
   * Create, Read, Update, Delete
 * Product Images
-  * Create, Read, Update, Delete
+  * Create, Read, Delete
 
 ### Future Extensions:
 * Wishlists
