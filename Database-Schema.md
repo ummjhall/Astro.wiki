@@ -1,4 +1,4 @@
-<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/3111d2ec-b7e6-4b50-a687-47f93393d480' />
+<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/4b8357ba-9b8d-4bbc-b3ad-10d9b1c8f2f8' />
 
 ### users
   id int [pk]  
@@ -76,6 +76,7 @@
 Ref: "users"."id" - "carts"."user_id"  
 Ref: "users"."id" - "wishlists"."user_id"  
 Ref: "users"."id" - "order_histories"."user_id"  
+Ref: "users"."id" < "products"."seller_id"  
 Ref: "users"."id" < "seller_feedback"."seller_id"  
 Ref: "users"."id" < "seller_feedback"."buyer_id"  
 Ref: "users"."id" < "product_reviews"."user_id"  
