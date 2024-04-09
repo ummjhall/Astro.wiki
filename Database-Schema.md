@@ -1,4 +1,4 @@
-<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/69a3a2f8-1668-4cae-8f2e-c6bbc2096df1' />
+<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/3111d2ec-b7e6-4b50-a687-47f93393d480' />
 
 Table users {  
   id int [pk]  
@@ -26,12 +26,12 @@ Table products {
   upc int  
   name varchar [not null]  
   category varchar [not null]  
-  subcategory varchar  
+  subcategory varchar [not null]  
   price int [not null]  
-  description varchar [not null]  
-  stock int [not null]  
   condition varchar [not null]  
+  description varchar [not null]  
   details text  
+  stock int [not null]  
 }  
 
 Table product_images {  
