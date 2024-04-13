@@ -1,4 +1,4 @@
-<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/4b8357ba-9b8d-4bbc-b3ad-10d9b1c8f2f8' />
+<img width='800' src='https://github.com/ummjhall/Astro/assets/131756569/65b3034a-a186-49c2-a392-cf2c5b3da04a' />
 
 ### users
   id int [pk]  
@@ -38,8 +38,8 @@
 
 ### product_reviews
   id int [pk]  
+  product_id int [not null]  
   user_id int [not null]  
-  product_upc int [not null]  
   rating int [not null]  
   review_text text [not null]  
 
@@ -76,13 +76,13 @@
 Ref: "users"."id" - "carts"."user_id"  
 Ref: "users"."id" - "wishlists"."user_id"  
 Ref: "users"."id" - "order_histories"."user_id"  
+
 Ref: "users"."id" < "products"."seller_id"  
+Ref: "users"."id" < "product_reviews"."user_id"  
 Ref: "users"."id" < "seller_feedback"."seller_id"  
 Ref: "users"."id" < "seller_feedback"."buyer_id"  
-Ref: "users"."id" < "product_reviews"."user_id"  
-
 Ref: "products"."id" < "product_images"."product_id"  
-Ref: "products"."upc" < "product_reviews"."product_upc"  
+Ref: "products"."id" < "product_reviews"."product_id"  
 
 Ref: "carts"."id" < "carts_items"."cart_id"  
 Ref: "products"."id" < "carts_items"."product_id"  
