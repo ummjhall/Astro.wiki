@@ -324,10 +324,7 @@ Adds a product to the current user's cart and returns the product.
 
     ```json
     {
-      "message": "Bad Request",
-      "errors": {
-        "quantity": "Product already in cart"
-      }
+      "message": "Product already in cart"
     }
     ```
 
