@@ -548,6 +548,18 @@ Returns the details of a product specified by id.
     }
     ```
 
+* Error response: Product couldn't be found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found"
+    }
+    ```
+
 ### Add Product
 
 Adds a new product for sale to the store and returns it.
