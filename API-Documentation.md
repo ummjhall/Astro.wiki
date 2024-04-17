@@ -774,6 +774,30 @@ Returns all reviews for the specified product.
     }
     ```
 
+* Error response: Product does not have a UPC
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Cannot leave reviews for unregistered goods",
+    }
+    ```
+
+* Error response: Couldn't find a product with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Product couldn't be found"
+    }
+    ```
+
 ### Create Product Review
 
 Creates and returns a new review for the specified product.
